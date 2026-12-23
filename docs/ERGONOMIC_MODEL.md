@@ -2,6 +2,8 @@
 
 Status: design proposal for PoC 2. Costs, allowed shapes and difficulty profiles still require agreement and playtesting.
 
+See the [PoC 2 plan](POC_2_PLAN.md) for the order in which the model will be designed, implemented and evaluated.
+
 ## Physical layout
 
 The six-fret controller has three columns and two rows. A natural starting hand position uses the index, middle and ring fingers on columns 1, 2 and 3. Each finger can press a white or black button, or both for a barre. Different hand techniques and player preferences should be considered when evaluating difficult shapes.
@@ -12,6 +14,73 @@ White:  W1  W2  W3
 ```
 
 In PoC 1, the fixed five-fret mapping split the single row of original colors across both rows of the GHL controller. For example, a Yellow–Blue run became W3–B2, requiring movement between both columns and rows. Rapid transitions of this kind are a plausible source of the difficulties encountered in gameplay. The player has yet to identify specific troublesome ticks or riffs.
+
+## Step 1: Single-note transitions
+
+Status: initial classification for player review. Relative difficulty, directionality and timing sensitivity are provisional.
+
+### Hand position
+
+Begin with a three-finger model for the six physical buttons. Each finger is positioned at one column and can press either button in that column.
+
+| Finger | Column | Buttons |
+|---|---|---|
+| Index | 1 | B1, W1 |
+| Middle | 2 | B2, W2 |
+| Ring | 3 | B3, W3 |
+
+This is an assumed starting position. A movement between two columns can involve different fingers already positioned at their respective columns. Its cost should reflect the actual effort of switching fingers and the surrounding pattern. Hand shifts and other fingering techniques can be added if needed after reviewing the player's approach.
+
+### Movement categories
+
+The six buttons produce 36 ordered fret-to-fret pairs, including a fret followed by itself. Group them into the following categories for an initial review.
+
+| Category | Examples | Ordered pairs | Initial effort hypothesis |
+|---|---|---:|---|
+| Same button | W1 → W1 | 6 | Minimal fret movement |
+| Adjacent columns, same row | W1 → W2, B3 → B2 | 8 | Low |
+| Nonadjacent columns, same row | W1 → W3, B3 → B1 | 4 | Low to medium |
+| Same column, opposite row | W1 → B1, B3 → W3 | 6 | Medium |
+| Adjacent columns, opposite row | W2 → B3, B1 → W2 | 8 | Medium to high |
+| Nonadjacent columns, opposite row | W1 → B3, B3 → W1 | 4 | Medium to high |
+
+A same-column row change makes one finger switch between its two buttons. An opposite-row transition between columns can be performed by separate fingers. Which is easier is an important question for player review, especially during fast repeated transitions. The model should support different costs for white-to-black and black-to-white if these feel different.
+
+A repeat of the same fret has little finger movement, although a repeated strum or forced HOPO may still be demanding. Preserve the original playing technique and pattern identity.
+
+Open notes add transitions from a fretted note to an open, from an open to a fret and between consecutive opens. Treat releases and subsequent presses as their own movement categories, especially when an open interrupts a fast run.
+
+### Timing and short sequences
+
+Evaluate each transition in the context of the elapsed time between onsets. As an initial practice comparison, try each pattern at slow, medium and fast speeds, or use approximately 400, 200 and 100 milliseconds between consecutive notes. These intervals are illustrative testing points.
+
+| Pattern | What it evaluates |
+|---|---|
+| W1 W2 W1 W2 | Adjacent finger alternation on a single row |
+| B1 B2 B3 B2 B1 | Same-row ascending and descending movement |
+| W1 W3 W1 W3 | Alternation between outer fingers |
+| W1 B1 W1 B1 | Quick row changes using one finger |
+| W1 B2 W1 B2 | Row changes using two adjacent fingers |
+| W1 B3 W1 B3 | Row changes between outer fingers |
+| W1 W2 W3 B3 B2 B1 | Row change at a direction reversal |
+| W1 Open B1 Open | Releasing and reapplying a fret across rows |
+
+The relative difficulty of an isolated transition can differ from a repeated alternation. Record both where they feel different. Longer sequences will be considered explicitly during Step 5.
+
+### Initial decisions to make with the player
+
+1. Does the index–middle–ring hand position reflect how you normally play?
+2. Are same-row transitions generally comfortable, including W1 ↔ W3?
+3. Which feels easier at speed, alternating rows within one column (W1 ↔ B1) or using fingers on different columns (W1 ↔ B2)?
+4. Do white-to-black movements feel different from black-to-white movements?
+5. Are diagonal transitions especially awkward when alternating repeatedly, and does the distance between columns affect that?
+6. Are open notes usually relaxing for the hand, or can releasing and reapplying a fret make a fast passage more difficult?
+
+### Proposed output of Step 1
+
+After review, document relative transition costs, any direction-specific differences and the effect of repetition or faster tempos. These can be represented as a six-by-six cost matrix with additional open-note entries once preferences are established. Numerical weights remain to be set in Step 6.
+
+The initial hypotheses above have yet to be confirmed through player feedback.
 
 ## Candidate shapes
 

@@ -15,6 +15,7 @@ The next milestone is to agree on ergonomic conversion rules and make a second, 
 | [AGENTS.md](AGENTS.md) | Development guidance and project boundaries |
 | [MIDI specification](docs/MIDI_SPECIFICATION.md) | Source and target encoding, markers, and metadata |
 | [Conversion rules](docs/CONVERSION_RULES.md) | Preservation requirements and baseline mapping |
+| [PoC 2 plan](docs/POC_2_PLAN.md) | Ordered design, implementation and playtest steps |
 | [Ergonomic model](docs/ERGONOMIC_MODEL.md) | Proposed approach to playable fret transitions |
 | [Test strategy](docs/TEST_STRATEGY.md) | Structural validation and gameplay evaluation |
 | [PoC 1 results](reports/POC_1_RESULTS.md) | Revalidated first conversion and player feedback |
@@ -46,6 +47,7 @@ clone-hero-chart-converter/
 │   ├── MIDI_SPECIFICATION.md
 │   ├── CONVERSION_RULES.md
 │   ├── ERGONOMIC_MODEL.md
+│   ├── POC_2_PLAN.md
 │   └── TEST_STRATEGY.md
 ├── reports/
 │   ├── POC_1_RESULTS.md

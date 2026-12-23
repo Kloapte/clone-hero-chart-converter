@@ -13,6 +13,10 @@ Improve the playability of the generated six-fret chart using a context-aware co
 - Proposed strategy: optimize fret shapes and transitions using the agreed [ergonomic model](../docs/ERGONOMIC_MODEL.md).
 - Output: a six-fret song copy for all four difficulties and a comparison with the baseline.
 
+## Design progress
+
+The [PoC 2 plan](../docs/POC_2_PLAN.md) establishes the design sequence. [Step 1, single-note transitions](../docs/ERGONOMIC_MODEL.md#step-1-single-note-transitions), has been drafted and awaits player feedback. Chord shapes, chord transitions, sustain feasibility and sequence-level rules are still to be designed.
+
 ## Results to record
 
 | Metric | PoC 1 | PoC 2 |
